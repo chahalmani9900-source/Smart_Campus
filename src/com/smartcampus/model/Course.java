@@ -1,8 +1,5 @@
 package com.smartcampus.model;
 
-/**
- * Represents an academic course offered on campus.
- */
 public class Course implements Comparable<Course> {
     private String courseCode;
     private String courseName;

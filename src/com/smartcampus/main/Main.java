@@ -1,5 +1,4 @@
 package com.smartcampus.main;
-
 import com.smartcampus.exception.DatabaseOperationException;
 import com.smartcampus.exception.InvalidAttendanceException;
 import com.smartcampus.exception.InvalidStudentException;
@@ -12,71 +11,16 @@ import com.smartcampus.service.CampusAcademicService;
 import com.smartcampus.service.ReportService;
 import com.smartcampus.service.StudentService;
 import com.smartcampus.util.DatabaseConnection;
-import com.sun.net.httpserver.HttpServer;
+import com.smartcampus.util.MultithreadingDemo;
 import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-/** The single entry point for the Smart Campus programs.
- *  Supports both web server mode and console interactive mode. */
+
 public class Main {
-    public static void main(String[] args) throws IOException {
-        if (args.length > 0 && "--console".equalsIgnoreCase(args[0])) {
-            SmartCampusApp.runConsole();
-            return;
-        }
-
-        Path webFolder = Paths.get("web").toAbsolutePath().normalize();
-
-        if (!Files.exists(webFolder.resolve("index.html"))) {
-            System.out.println("Open the terminal in the project folder and try again.");
-            return;
-        }
-
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
-        server.createContext("/", exchange -> {
-            String requestedFile = exchange.getRequestURI().getPath();
-            if ("/".equals(requestedFile)) {
-                requestedFile = "/index.html";
-            }
-
-            Path file = webFolder.resolve(requestedFile.substring(1)).normalize();
-            if (!file.startsWith(webFolder) || !Files.isRegularFile(file)) {
-                byte[] message = "Page not found".getBytes(StandardCharsets.UTF_8);
-                exchange.sendResponseHeaders(404, message.length);
-                exchange.getResponseBody().write(message);
-                exchange.close();
-                return;
-            }
-
-            String fileName = file.getFileName().toString().toLowerCase();
-            String contentType = "text/plain; charset=UTF-8";
-            if (fileName.endsWith(".html")) contentType = "text/html; charset=UTF-8";
-            if (fileName.endsWith(".css")) contentType = "text/css; charset=UTF-8";
-            if (fileName.endsWith(".js")) contentType = "application/javascript; charset=UTF-8";
-            if (fileName.endsWith(".png")) contentType = "image/png";
-
-            byte[] content = Files.readAllBytes(file);
-            exchange.getResponseHeaders().set("Content-Type", contentType);
-            exchange.sendResponseHeaders(200, content.length);
-            exchange.getResponseBody().write(content);
-            exchange.close();
-        });
-
-        server.start();
-        System.out.println("Smart Campus site is running at http://localhost:8080/");
-        System.out.println("Press Ctrl+C to stop it.");
+    public static void main(String[] args) {
+        SmartCampusApp.runConsole();
     }
 }
 
@@ -119,13 +63,15 @@ class SmartCampusApp {
                     case "7":
                         handleReportsMenu();
                         break;
+                    case "8":
+                        MultithreadingDemo.runDemo();
+                    break;
                     case "0":
                         running = false;
                         System.out.println("Exiting Smart Campus Management System. Goodbye!");
                         break;
                     default:
-                        System.out.println("[ERROR] Invalid option. Please enter a number between 0 and 7.");
-                }
+                        System.out.println("[ERROR] Invalid option. Please enter a number between 0 and 8.");                }
             } catch (DatabaseOperationException e) {
                 System.out.println("[DATABASE ERROR] " + e.getMessage());
             } catch (Exception e) {
@@ -144,11 +90,11 @@ class SmartCampusApp {
         System.out.println(" 5. Attendance Management");
         System.out.println(" 6. Campus Events");
         System.out.println(" 7. Reports & Stream Analytics");
+        System.out.println(" 8. Basic Multithreading Demo");
         System.out.println(" 0. Exit");
         System.out.print("Enter your choice: ");
     }
 
-    // ==================== MODULE 2: STUDENT MANAGEMENT ====================
     private static void handleStudentMenu() {
         boolean back = false;
         while (!back) {
@@ -280,7 +226,6 @@ class SmartCampusApp {
         System.out.println("-------------------------------------------------------------------------------------------------------------");
     }
 
-    // ==================== MODULE 3: FACULTY MANAGEMENT ====================
     private static void handleFacultyMenu() throws DatabaseOperationException {
         System.out.println("\n--- FACULTY MANAGEMENT ---");
         System.out.println(" 1. View All Faculty");
@@ -314,7 +259,6 @@ class SmartCampusApp {
         }
     }
 
-    // ==================== MODULE 4: COURSE MANAGEMENT ====================
     private static void handleCourseMenu() throws DatabaseOperationException {
         System.out.println("\n--- COURSE MANAGEMENT ---");
         System.out.println(" 1. View All Courses");
@@ -350,7 +294,6 @@ class SmartCampusApp {
         }
     }
 
-    // ==================== MODULE 5: ATTENDANCE MANAGEMENT ====================
     private static void handleAttendanceMenu() throws DatabaseOperationException {
         System.out.println("\n--- ATTENDANCE MANAGEMENT ---");
         System.out.println(" 1. Mark Student Attendance");
@@ -380,7 +323,6 @@ class SmartCampusApp {
         }
     }
 
-    // ==================== MODULE 6: CAMPUS EVENTS ====================
     private static void handleEventsMenu() throws DatabaseOperationException {
         System.out.println("\n--- CAMPUS EVENTS ---");
         System.out.println(" 1. View Upcoming Events");
@@ -416,7 +358,6 @@ class SmartCampusApp {
         }
     }
 
-    // ==================== MODULE 7: REPORTS & ANALYTICS ====================
     private static void handleReportsMenu() throws DatabaseOperationException {
         System.out.println("\n--- REPORTS & ANALYTICS (JAVA STREAM API) ---");
         System.out.println(" 1. Honors Students Report (GPA >= 8.5)");
@@ -444,54 +385,3 @@ class SmartCampusApp {
         }
     }
 }
-
-class BasicJdbcDemo {
-    private static final String URL = "jdbc:mysql://localhost:3306/smart_campus_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "password";
-
-    public void showStudents() throws SQLException {
-        String sql = "SELECT student_id, student_name FROM jdbc_students ORDER BY student_id";
-
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet results = statement.executeQuery()) {
-            System.out.println("\nID         Name");
-            System.out.println("------------------------------");
-            while (results.next()) {
-                System.out.printf("%-10s %s%n", results.getString("student_id"),
-                        results.getString("student_name"));
-            }
-        }
-    }
-
-    public void addStudent(String id, String name) throws SQLException {
-        String sql = "INSERT INTO jdbc_students (student_id, student_name) VALUES (?, ?)";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, id);
-            statement.setString(2, name);
-            System.out.println(statement.executeUpdate() + " student added.");
-        }
-    }
-
-    public void updateStudentName(String id, String name) throws SQLException {
-        String sql = "UPDATE jdbc_students SET student_name = ? WHERE student_id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, name);
-            statement.setString(2, id);
-            System.out.println(statement.executeUpdate() + " student updated.");
-        }
-    }
-
-    public void deleteStudent(String id) throws SQLException {
-        String sql = "DELETE FROM jdbc_students WHERE student_id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, id);
-            System.out.println(statement.executeUpdate() + " student deleted.");
-        }
-    }
-}
-

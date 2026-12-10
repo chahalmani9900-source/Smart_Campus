@@ -7,7 +7,6 @@ import com.smartcampus.util.CsvFileHandler;
 import com.smartcampus.util.DatabaseConnection;
 import com.smartcampus.util.InputValidator;
 import com.smartcampus.util.StudentNameComparator;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -20,8 +19,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
-/** Student management and persistence using basic JDBC or local CSV files.
- *  Supports full CRUD operations with duplicate detection. */
 public class StudentService {
     private static final String CSV_PATH = "data/students.csv";
 
@@ -43,6 +40,7 @@ public class StudentService {
                     CsvFileHandler.writeStudentsToCsv(CSV_PATH, seed);
                 }
             } catch (IOException ignored) {
+        
             }
         }
     }

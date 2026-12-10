@@ -1,9 +1,6 @@
 package com.smartcampus.model;
 
-/**
- * Represents a university faculty member.
- * Demonstrates Inheritance (extends Person) and Method Overriding.
- */
+
 public class Faculty extends Person {
     private String designation;
     private String specialization;

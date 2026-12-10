@@ -2,7 +2,7 @@
 
 > A collaborative Java project by Manish Chahal and Moulik
 
-A Java console-based campus management project with a separate static web demo interface.
+A Java console-based campus management project.
 
 ## Requirements
 - JDK 17 or newer (JDK 21 recommended)
@@ -30,17 +30,6 @@ run-java.bat
 
 The script compiles all Java source files into `out/` and starts the console application through `Main.java`. You can also use the VS Code build task with **Terminal → Run Build Task**.
 
-## Run the web interface
-The `web` folder contains a separate browser-based demo interface. It is not connected to the Java console application or MySQL database.
-
-The website page, styles, and JavaScript are together in `web/index.html`. To start the local server from the project folder after compiling, run:
-
-```bash
-java -cp out com.smartcampus.main.Main
-```
-
-Then open `http://localhost:8080/` in a browser. You can also open `web/index.html` directly or use Live Server.
-
 ## Optional MySQL setup
 The Java application checks for MySQL at `localhost:3306` using the settings in:
 `src/com/smartcampus/util/DatabaseConnection.java`
@@ -50,15 +39,15 @@ Current defaults:
 - Username: `root`
 - Password: `password`
 
-If your MySQL username/password differ, update those constants before running. Execute `database/smart_campus.sql` in MySQL Workbench first. The MySQL Connector/J driver must also be added to the Java classpath if you want JDBC mode. If MySQL or its driver is unavailable, the app reports CSV local file mode.
+If your MySQL username/password differ, update those constants before running. Execute `database/smart_campus.sql` in MySQL Workbench first. Download MySQL Connector/J 9.4.0 and place its JAR in `lib/`. The run scripts now add `lib/*` to the compile and runtime classpaths. See `JDBC_SETUP.txt` for the exact steps. If MySQL or its driver is unavailable, the app reports CSV local file mode.
 
 ## Project structure
 - `src/` — Java source code
 - `database/` — MySQL schema and seed SQL
 - `data/` — sample CSV data
-- `web/` — standalone HTML/CSS/JavaScript demo
+- `web/` — unused static HTML/CSS/JavaScript demo files; the Java app does not serve them
 - `.vscode/` — VS Code task and recommended extensions
 - `run-java.sh`, `run-java.bat` — compile and run scripts
 
 ## Notes
-`Main.java` is the single Java entry point. With no argument, it starts the website server. The run scripts pass `--console` to open the console application. The browser demo remains separate from the Java services and MySQL database.
+`Main.java` is the single Java entry point and always starts the console application. The `web/` demo files are not part of the terminal workflow.

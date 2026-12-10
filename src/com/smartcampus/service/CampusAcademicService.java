@@ -10,7 +10,6 @@ import com.smartcampus.model.Student;
 import com.smartcampus.util.CsvFileHandler;
 import com.smartcampus.util.DatabaseConnection;
 import com.smartcampus.util.InputValidator;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.Date;
@@ -20,8 +19,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Coordinates academic operations using basic JDBC or local CSV files.
- *  Manages faculty, courses, attendance records, and campus events. */
 public class CampusAcademicService {
     private static final String FACULTY_CSV = "data/faculty.csv";
     private static final String COURSE_CSV = "data/courses.csv";

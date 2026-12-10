@@ -1,9 +1,5 @@
 package com.smartcampus.model;
 
-/**
- * Abstract base class representing a campus member (student or faculty).
- * Demonstrates Abstraction, Encapsulation, Constructors, and 'this' keyword.
- */
 public abstract class Person {
     private String id;
     private String fullName;
@@ -49,9 +45,6 @@ public abstract class Person {
         this.department = department;
     }
 
-    /**
-     * Abstract method overridden by subclasses to demonstrate Runtime Polymorphism.
-     */
     public abstract String getRoleSummary();
 
     @Override

@@ -1,12 +1,9 @@
 package com.smartcampus.model;
 
-/**
- * Represents a scheduled campus event or seminar.
- */
 public class CampusEvent {
     private String eventId;
     private String eventName;
-    private String eventDate; // YYYY-MM-DD
+    private String eventDate;
     private String venue;
     private String organizer;
     private String description;

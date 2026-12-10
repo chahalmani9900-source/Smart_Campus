@@ -9,7 +9,6 @@ import com.smartcampus.model.Person;
 import com.smartcampus.model.Student;
 import com.smartcampus.util.CsvFileHandler;
 import com.smartcampus.util.DatabaseConnection;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,10 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Generates analytical campus reports using Java Lambda Expressions and Stream API.
- * Provides dashboard overview, honors list, department stats, and attendance summary.
- */
 public class ReportService {
     public void printDashboardOverview() throws DatabaseOperationException {
         List<Student> students = findAllStudents();

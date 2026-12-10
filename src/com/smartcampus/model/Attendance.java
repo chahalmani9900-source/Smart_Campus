@@ -2,16 +2,13 @@ package com.smartcampus.model;
 
 import java.util.Objects;
 
-/**
- * Represents a daily attendance record for a student in a course.
- * Implements equals/hashCode for duplicate detection in LinkedHashSet.
- */
+
 public class Attendance {
     private int attendanceId;
     private String studentId;
     private String courseCode;
-    private String attendanceDate; // Format: YYYY-MM-DD
-    private String status;         // PRESENT or ABSENT
+    private String attendanceDate; 
+    private String status;        
 
     public Attendance(int attendanceId, String studentId, String courseCode,
                       String attendanceDate, String status) {

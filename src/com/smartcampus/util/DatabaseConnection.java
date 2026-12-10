@@ -4,16 +4,11 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Manages JDBC connection lifecycle using DriverManager.
- * Provides clear configuration constants and connection testing.
- * Falls back to CSV mode when MySQL is not available.
- */
-public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/smart_campus_db?useSSL=false&serverTimezone=UTC";
 
+public class DatabaseConnection {
+private static final String URL = "jdbc:mysql://127.0.0.1:3306/smart_campus_db?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASSWORD = "password";
+    private static final String PASSWORD = "dbms";
 
     private static boolean mysqlAvailable = false;
 
@@ -26,7 +21,10 @@ public class DatabaseConnection {
                 }
             }
         } catch (ClassNotFoundException | SQLException e) {
-            mysqlAvailable = false;
+            mysqlAvailable = false;   
+             System.out.println("JDBC CONNECTION ERROR:");
+             e.printStackTrace();
+
         }
     }
 

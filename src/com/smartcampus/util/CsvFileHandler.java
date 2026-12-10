@@ -5,7 +5,6 @@ import com.smartcampus.model.CampusEvent;
 import com.smartcampus.model.Course;
 import com.smartcampus.model.Faculty;
 import com.smartcampus.model.Student;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -15,10 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Handles CSV file I/O using BufferedReader, BufferedWriter,
- * StringBuilder, and try-with-resources.
- */
+
 public class CsvFileHandler {
 
     private static void ensureParentDir(String filePath) {
@@ -28,7 +24,7 @@ public class CsvFileHandler {
         }
     }
 
-    // --- STUDENT CSV OPERATIONS ---
+    
     public static void writeStudentsToCsv(String filePath, List<Student> students) throws IOException {
         ensureParentDir(filePath);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
@@ -114,7 +110,6 @@ public class CsvFileHandler {
         return list;
     }
 
-    // --- COURSE CSV OPERATIONS ---
     public static void writeCoursesToCsv(String filePath, List<Course> courses) throws IOException {
         ensureParentDir(filePath);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {

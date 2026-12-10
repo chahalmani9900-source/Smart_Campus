@@ -1,0 +1,31 @@
+SMART CAMPUS - JDBC SETUP (VS CODE + MYSQL WORKBENCH)
+
+1. Open this project folder in VS Code.
+2. Install the VS Code Extension Pack for Java if it is not installed.
+3. Download MySQL Connector/J 9.4.0 from https://dev.mysql.com/downloads/connector/j/
+   Select Platform Independent, extract the ZIP, and copy mysql-connector-j-9.4.0.jar
+   into the project's lib folder.
+4. Open MySQL Workbench and run database/smart_campus.sql.
+   This creates smart_campus_db and its five tables with sample rows.
+   WARNING: The script drops and recreates those five tables each time it is run.
+5. Open src/com/smartcampus/util/DatabaseConnection.java.
+   Set USER and PASSWORD to your own MySQL username and password.
+   The provided defaults are root and password; change PASSWORD if yours differs.
+6. Save the file. In VS Code, open Terminal -> New Terminal and run:
+   Windows: run-java.bat
+   macOS/Linux: ./run-java.sh
+7. At startup, confirm the message says MySQL JDBC Connected. If it says CSV Local
+   File Storage, check that MySQL Server is running, the driver JAR is in lib, and
+   the username/password and database name are correct.
+
+JDBC USED IN THIS PROJECT
+- DriverManager and Connection: DatabaseConnection.java
+- PreparedStatement: StudentService.java, CampusAcademicService.java, ReportService.java
+- ResultSet and executeQuery(): reading rows
+- executeUpdate(): insert, update and delete operations
+- try-with-resources: closes JDBC resources automatically
+- ? placeholders and setString/setInt/setDouble: parameterized SQL
+
+The original application features and database tables are retained. JDBC is already
+used by the service classes; this update adds the missing Connector/J classpath setup
+and removes an unused demo class that referenced a table not present in the schema.

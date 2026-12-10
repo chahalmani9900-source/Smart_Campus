@@ -1,15 +1,7 @@
 package com.smartcampus.model;
 
-/**
- * Represents an enrolled university student.
- * Demonstrates Inheritance (extends Person), Polymorphism, Wrapper classes, and Comparable.
- *
- * @author Manish Chahal
- * @author Moulik
- *
- * @author Manish Chahal
- * @author Moulik
- */
+
+
 public class Student extends Person implements Comparable<Student> {
     private Integer semester;
     private Double gpa;
